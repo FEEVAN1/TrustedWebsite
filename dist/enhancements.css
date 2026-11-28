@@ -4,3 +4,11 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,248,242,.97);backdro
 .breadcrumbs{padding-top:22px;font-size:12px;color:#56634f}.breadcrumbs ol{display:flex;gap:10px;flex-wrap:wrap;list-style:none;padding:0;margin:0}.breadcrumbs li{display:flex;gap:10px;align-items:center}.breadcrumbs li+li:before{content:'/';color:#839176}.breadcrumbs a{display:inline-flex;align-items:center;min-height:30px}.breadcrumbs a:hover{text-decoration:underline}.breadcrumbs [aria-current="page"]{font-weight:600}
 
 .form-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}.form button:disabled{opacity:.65;cursor:wait}
+
+/* Consistent vector arrows across desktop and mobile. */
+.navigation-arrow{display:inline-block;width:18px;height:18px;min-width:18px;flex:0 0 18px;vertical-align:middle;overflow:visible}
+.button .navigation-arrow{align-self:center}
+.button>span:has(>.navigation-arrow){display:inline-flex;align-items:center}
+.text-link,.back-link{display:inline-flex;align-items:center;gap:8px}
+.sample-codes b .navigation-arrow{width:16px;height:16px;min-width:16px}
+@media(max-width:650px){header .button .navigation-arrow{width:16px;height:16px;min-width:16px;flex-basis:16px}}
