@@ -40,6 +40,26 @@ as Reply-To. Configure **RESEND_API_KEY** as a secret runtime variable in the
 hosting platform; never add it to browser code, Git, or the hosting manifest.
 See [EMAIL-SETUP.md](EMAIL-SETUP.md) for details.
 
+### Railway
+
+Create a Railway project from `FEEVAN1/TrustedWebsite`, branch `main`. Railway
+detects the Dockerfile and uses `railway.json` for the startup command and
+`/healthz` health check. The Node adapter listens on Railway's assigned `PORT`.
+Set `RESEND_API_KEY` as a service variable before using the contact form.
+Generate a Railway domain to verify the service before moving custom-domain DNS.
+
+To run the same server locally after building:
+
+```sh
+node --env-file=.env.local server.mjs
+```
+
+Then open http://localhost:3000. You can run `npm start` without a local env file
+to preview the website; sending will return a configuration message until a key
+is supplied. Neither the Docker build nor generated browser files include secrets.
+
+### Existing Sites deployment
+
 `.openai/hosting.json` retains the existing Sites project identity. Its deployment
 expects `dist/server/index.js`. A GitHub push alone does not deploy this website;
 publication is managed separately through Sites. The domain's Go54 mailbox and

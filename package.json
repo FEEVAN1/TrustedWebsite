@@ -2,9 +2,11 @@
   "name": "trusted-solutions-website",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Trusted Solutions Ltd corporate website and contact API",
   "engines": { "node": ">=22" },
   "scripts": {
+    "start": "node server.mjs",
     "build": "node prepare-site.cjs && node seo-check.cjs && node build-worker.cjs",
     "test": "node --test worker/contact.test.mjs"
   }
